@@ -1,0 +1,142 @@
+#loading{z-index:12;background:#f6eec9;color:#285953}
+#loading strong{font:900 43px 'Songti SC','STSong',serif}
+#voyage{position:absolute;inset:0;isolation:isolate;overflow:hidden;touch-action:none;color:#343c2e;background:#f0e2bf;--dark:#56391f;--paper:#fff6d7;--line:#95602e;--chinese:'Kaiti SC','STKaiti','Songti SC','STSong','Noto Serif CJK SC',serif}
+#river{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-5px}
+#voyage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#3826171c,transparent 21%,transparent 80%,#47311245);box-shadow:inset 0 0 65px #6f371127;z-index:1}
+#voyage>:not(canvas){position:absolute;z-index:3}
+.onRiver #world,.onRiver header,.onRiver #pins,.onRiver #shortcuts,.onRiver #radar{visibility:hidden}
+.night #voyage{filter:brightness(.47) saturate(.62)}
+.titleScroll{pointer-events:none;top:3.5%;left:3.2%;isolation:isolate;transform:rotate(-2deg);color:#183f37;font:900 clamp(27px,3.7vw,60px)/1 var(--chinese);filter:drop-shadow(0 3px 4px #38210134)}
+.titleScroll:before{content:'';position:absolute;inset:-.67em -1.35em -.64em -1.32em;background:radial-gradient(ellipse,#fff6d5 18%,#fff1caed 49%,#fff1c900 72%);z-index:-2}
+.titleScroll div{display:flex;align-items:center;gap:.19em}
+.titleScroll b{font-weight:900;-webkit-text-stroke:.126em #fff3cf;paint-order:stroke fill;letter-spacing:.013em;text-shadow:0 .066em #b17533}
+.titleScroll i{font:900 .344em/1.11 var(--chinese);background:#b93724;color:#fff3c5;border-radius:.24em;border:2px solid #fff2c0;box-shadow:inset 0 0 0 1px #b93724,inset 0 0 0 2px #ffeead;padding:.212em .23em;writing-mode:vertical-rl;transform:rotate(5deg)}
+.titleScroll small{display:flex;align-items:center;gap:.237em;justify-content:center;margin-top:.255em;color:#804b1c;font:600 .421em/1 fredoka,sans-serif;letter-spacing:.032em;-webkit-text-stroke:.23em #fff3cf;paint-order:stroke fill}
+.titleScroll small svg{width:2.14em;height:1em;color:#30715b;filter:drop-shadow(0 1px #fff2c2)}
+.titleScroll small svg+svg{transform:scaleX(-1)}
+#riverTools{right:2.52%;top:3.42%;gap:clamp(6px,1vw,17px)}
+#riverTools button,#riverActions button,#passage,#enterPark{background:linear-gradient(#fffce4,#ffedbb);color:#2a5647;border:2px solid #714527;border-radius:38px;box-shadow:inset 0 0 0 2px #fffbdc,inset 0 0 0 3px #e2b975,0 3px #8d522b,0 6px 13px #47280255}
+#riverTools button{border-radius:50%;width:clamp(44px,4.3vw,66px);height:clamp(44px,4.3vw,66px);font-size:clamp(16px,1.47vw,25px);color:#285f51}
+#riverBubble button.performer{margin-top:7px;background:#206855;color:#fff3ce;box-shadow:inset 0 -3px #13513f}
+#riverTools button[data-a=guidePark] svg{width:72%;height:72%}
+#riverActions,#passage,#enterPark{bottom:clamp(19px,4%,53px)}
+#riverActions{left:2.5%;display:flex;gap:clamp(9px,1vw,15px)}
+#riverActions button{height:clamp(48px,4.66vw,69px);padding:0 1.037em;font-size:clamp(14px,1.32vw,23px);gap:.446em;color:#53351b}
+#riverActions button:first-child svg{color:#237861;width:1.64em;height:1.64em}
+#riverActions button:last-child svg{width:1.88em;height:1.88em}
+#enterPark{right:2.5%;font:900 clamp(18px,1.744vw,28px) var(--chinese);height:clamp(52px,5.22vw,78px);padding:0 .737em 0 .56em;color:#613413;background:linear-gradient(#ffed92,#ffc03d);box-shadow:inset 0 0 0 3px #fff4bc,inset 0 -6px #e29d36,0 4px #854517,0 8px 17px #643b2056}
+#enterPark svg:first-child{width:1.83em;height:1.84em}
+#enterPark svg:last-child{width:1em;height:1em}
+#passage{left:50%;translate:-50% 0;display:flex;align-items:center;gap:clamp(6px,.91vw,15px);padding:7px 9px 7px 10px;border-radius:48px}
+#passage .station{display:grid;justify-items:center;gap:4px;min-width:clamp(119px,9.71vw,178px)}
+#whereNow{text-align:center}
+#whereNow strong{font:900 clamp(17px,1.61vw,28px)/1.06 var(--chinese);letter-spacing:.084em;color:#61391b}
+#whereNow small{font:600 clamp(11px,1.04vw,17px)/1.06 fredoka;color:#8f6135}
+#passage .dots{display:flex;justify-content:center;align-items:center;gap:10px;height:8px}
+#passage .dots button{width:9px;height:9px;background:#ddbd80;border-radius:60%;position:relative}
+#passage .dots button.here{background:#c94a28;scale:1.13}
+#passage .dots button:after{content:'';position:absolute;inset:-7px -5px}
+.changeScene{width:clamp(32px,3vw,45px);height:clamp(32px,3vw,45px);border:1.6px solid #af8044;background:#ffedbb;border-radius:100%;color:#925726}
+.changeScene svg{width:64%;height:64%}
+#boatTour{font-size:clamp(13px,1.14vw,19px);background:#186951;color:#fff4cd;height:clamp(41px,3.72vw,58px);border-radius:43px;padding:0 .88em;box-shadow:inset 0 -3px #0d4f3c,inset 0 0 0 2px #135841}
+#boatTour svg{width:1.12em;height:1.12em}
+#riverBubble,#riverHint{pointer-events:auto;background:#fffbe8;border:2.5px solid #6b4224;border-radius:24px;box-shadow:inset 0 0 0 3px #fff,0 4px #d59948,0 7px 10px #3c210836;z-index:5!important;translate:-50% 0}
+#riverHint{pointer-events:none;translate:-50% -100%;padding:.33em .774em;color:#276646;font:600 clamp(16px,1.54vw,28px) fredoka;animation:hi 2.3s ease-in-out infinite}
+@keyframes hi{50%{transform:translateY(-5px) rotate(2deg)}}
+#riverHint:after,#riverBubble:after{content:'';position:absolute;width:15px;height:15px;left:calc(50% - 9px + var(--beak,0px));bottom:-10px;background:#fffbe8;border-right:2px solid #6b4224;border-bottom:2px solid #6b4224;transform:rotate(45deg);border-radius:0 0 5px;box-shadow:3px 3px #d59948}
+#riverBubble{padding:14px 18px;text-align:center;max-width:min(315px,89vw);width:max-content}
+#riverBubble .talker{display:flex;align-items:center;gap:17px;text-align:left;justify-content:space-between}
+#riverBubble .talker button:first-child{font:600 23px/1.13 fredoka;color:#185b4e;white-space:normal;text-align:left}
+.talker small{color:#795638;font-size:13px;margin-top:3px}
+.talker .cross{width:30px;height:30px;border-radius:50%;background:#f5e5bf;font-size:12px;flex:none;color:#774522}
+#riverBubble .speech{display:block;white-space:normal;color:#6e4c2a;font:600 18px/1.13 fredoka;text-align:left;padding-top:9px}
+#riverBubble .sayMore{font-size:15px;background:#ffc654;color:#553414;padding:7px 12px;border-radius:40px;margin-top:12px;width:100%;box-shadow:inset 0 -3px #eaa137}
+.sayMore svg{width:1em;height:1em}
+@media(max-width:1050px){
+ #riverActions button{width:50px;height:49px;padding:0;border-radius:50%}
+ #riverActions span{display:none}
+ #riverActions button:first-child svg{width:28px;height:27px}
+ #riverActions button:last-child svg{width:33px;height:33px}
+}
+@media(max-width:790px){
+ #passage{gap:5px;padding:7px 7px 7px 9px}
+ #boatTour span{display:none}
+ #boatTour{width:39px;padding:0}
+ #passage .station{min-width:104px}
+ #enterPark{padding:0 .73em}
+ #enterPark svg:first-child{display:none}
+}
+@media(max-width:580px){
+ .titleScroll{top:3.08%;font-size:clamp(20px,6.1vw,29px);left:4.25%}
+ .titleScroll small{font-size:.549em}
+ #riverTools{top:2.9%;right:3%}
+ #riverTools button{width:39px;height:39px;font-size:13px}
+ #passage{bottom:max(17px,env(safe-area-inset-bottom));width:94%;justify-content:space-between;padding:7px 9px 7px 12px}
+ #boatTour{width:auto;padding:0 1em}#boatTour span{display:inline}
+ #riverActions,#enterPark{bottom:calc(93px + env(safe-area-inset-bottom))}
+ #riverActions{left:4%}#enterPark{right:4%;font-size:17px;height:47px}
+ #enterPark svg:first-child{display:block}
+ #riverActions button{width:46px;height:45px}
+}
+@media(max-width:580px) and (max-height:700px){
+ #riverActions,#enterPark{bottom:auto;top:calc(3.1% + 55px)}
+ #riverActions button,#enterPark{height:40px}
+ #riverActions button{width:41px}
+ #enterPark{font-size:15px}
+}
+@media(max-height:545px) and (orientation:landscape){
+ #riverActions,#passage,#enterPark{bottom:10px}
+ #passage{padding:5px 7px;gap:5px}
+ #passage .dots{display:none}
+ #riverActions button,#riverTools button{width:40px;height:40px}
+ #enterPark{height:43px;font-size:16px}
+ #riverHint{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#riverHint{animation:none}}
+
+/* An unfolded scroll, viewed all at once. */
+#riverTools button[data-a=spread]{width:auto;border-radius:45px;padding:0 .8em;font:900 clamp(16px,1.41vw,26px) var(--chinese);gap:.26em}
+#riverTools button[data-a=spread] svg{width:1.65em;height:1.65em}
+#voyage.openRoll>:not(#panorama),#voyage.openRoll:after{visibility:hidden}
+#panorama{inset:0;display:flex;gap:clamp(18px,5vh,60px);flex-direction:column;justify-content:center;align-items:center;color:#653e21;background:radial-gradient(ellipse at 50% 47%,#fffce6,#feebbf 69%,#edcc8e);box-shadow:inset 0 0 8vw #aa612434}
+#panorama>.titleScroll{position:relative;top:auto;left:auto;font-size:clamp(30px,min(5.1vw,7.7vh),74px)}
+#panorama>.titleScroll:before{background:none}
+#panorama .rollClose{width:48px;height:48px;border-radius:50%;background:#fff7d9;color:#594120;position:absolute;right:3%;top:4%;box-shadow:0 3px #84512c;border:2px solid #925629}
+#panorama .rollClose svg{width:50%;height:50%}
+.roll{width:min(92vw,290vh);display:flex;position:relative;border-block:6px double #a46035;padding:1.25% 0;box-shadow:0 12px 28px #64290040;background:repeating-linear-gradient(40deg,#c48e52 0 3px,#d7a366 3px 6px)}
+.roll:before,.roll:after{content:'';width:1.45%;position:absolute;top:-8%;bottom:-8%;z-index:2;border-radius:6px;box-shadow:2px 1px 5px #55341995,inset 0 0 3px #572909;background:linear-gradient(90deg,#472a20,#ac6733 27%,#d7984c 43%,#87421e 71%,#421f12);outline:1px solid #5b2b1e}
+.roll:before{left:-1.15%}.roll:after{right:-1.15%}
+.roll button{display:block;width:33.33333333%;position:relative;border-radius:0}
+.roll button:hover,.roll button:active{scale:1!important;filter:none}
+.roll button:focus-visible{z-index:2}
+.roll canvas{display:block;width:100%;aspect-ratio:569/300;height:auto}
+.roll button span{position:absolute;top:calc(100% + 8vw / 6 + 1.1em);left:50%;transform:translateX(-50%);font:900 clamp(20px,2vw,35px)/1.1 var(--chinese);color:#463119;letter-spacing:.13em;transition:color .2s}
+.roll button span small{font:600 .62em/1.6 fredoka;letter-spacing:0;color:#895930}
+.roll button:hover span{color:#b13626}
+.roll button:hover canvas{box-shadow:inset 0 0 0 4px #fff}
+#panorama .invitation{margin-top:clamp(66px,6.3vw,110px);font:900 clamp(16px,1.33vw,24px) var(--chinese);color:#206252;letter-spacing:.1em}
+#panorama .invitation:before,#panorama .invitation:after{content:'';display:inline-block;vertical-align:middle;width:3.3em;height:1px;background:#a0784b;margin:0 1em}
+@media(max-width:790px){
+ #riverTools button[data-a=spread]{padding:0;width:44px}
+ #riverTools button[data-a=spread] span{display:none}
+}
+@media(max-width:580px){
+ #riverTools button[data-a=spread]{width:39px}
+}
+@media(max-width:355px){#riverTools button,#riverTools button[data-a=spread]{width:34px;height:34px}#riverTools{gap:4px}}
+@media(max-aspect-ratio:1/1){
+ #panorama{gap:2.5vh}
+ #panorama .rollClose{width:38px;height:38px;top:2.8%}
+ #panorama .titleScroll{font-size:min(7vw,4.2vh)}
+ .roll{width:min(87vw,43vh);flex-direction:column;padding:0;border-block:0;gap:1.1vh;background:none;box-shadow:none}
+ .roll:before,.roll:after{display:none}
+ .roll button{width:100%;box-shadow:0 4px 9px #78411955;border-radius:11px;border:2px solid #8f502a;overflow:hidden}
+ .roll button span{top:auto;bottom:5%;left:2.5%;transform:none;font-size:clamp(16px,2.15vh,24px);background:#fff5d4f5;padding:.32em .7em;border-radius:11px;letter-spacing:0}
+ #panorama .invitation{margin:0;font-size:15px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #panorama{gap:3vh}
+ #panorama .rollClose{width:35px;height:35px}
+ #panorama .invitation{margin-top:55px;font-size:14px}
+ .roll button span{top:calc(100% + 1.15em);font-size:16px}
+}

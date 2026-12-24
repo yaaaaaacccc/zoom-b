@@ -1,0 +1,12 @@
+screens:
+  - id: park
+    purpose: 在同一张地图中步行、观察和走迷宫
+    priority: must-have
+    entry_points: [全园探索, 游园地图, 返回园区]
+    primary_actions: [切换视角, 选路, 道路迷宫]
+    dependencies: [路网, 角色, 本地语音]
+    layout: {top: 导航与目标, center: 园路与动物, bottom: 路口操作, floating: 小地图}
+    components: [路标, 动物目标, 星星, 提示, 返回]
+    states: [explore, choose, moving, complete]
+    edge_cases: [单出口, 途中退出, 旋转屏幕, 静音]
+    data_needs: [节点, 连接, 语言, 角色坐标, 本局目标]

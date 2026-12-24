@@ -1,0 +1,25 @@
+const svg=(content,view='0 0 48 48')=>'<svg aria-hidden="true" viewBox="'+view+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+content+'</svg>'
+const paw='<g fill="currentColor"><ellipse cx="9" cy="20" rx="5.2" ry="7.4" transform="rotate(-24 9 20)"/><ellipse cx="18.5" cy="11.4" rx="5.2" ry="7.7" transform="rotate(-10 18 12)"/><ellipse cx="31.5" cy="11.4" rx="5.2" ry="7.7" transform="rotate(12 31 12)"/><ellipse cx="39.5" cy="21" rx="5" ry="7.1" transform="rotate(26 39 21)"/><path d="M24 21C16 21 15 26 10 32C4 40 13 46 20 43Q24 41 29 43C39 46 44 37 37 30C31 23 31 21 24 21"/></g>'
+const maps='<g stroke="#326654" stroke-width="2.7"><path fill="#fffbd5" d="M4 10L17 6L31 11L44 6V37L31 42L17 37L4 42Z"/><path d="M17 7V36M31 12V41"/></g><path fill="#74d66a" d="M6 12L15.6 9V18L6 23ZM32.5 29L42 22V36L32.5 39Z"/><path stroke="#2cc8e0" stroke-width="4" d="M7 33Q10 24 22 28T41 16"/><path fill="#f7513e" stroke="#c33e27" stroke-width="1" d="M25 27S14 15 16 9C19-1 33 1 34 10Q35 16 25 27"/><circle cx="25" cy="11" r="4" fill="white"/>'
+const icons={map:maps,paw,
+ steps:'<path d="M8 26C-4 22 8 9 17 21C25 30 26 44 39 38C46 35 41 26 36 28" stroke="currentColor" stroke-width="4" stroke-dasharray="3 6"/><path d="M33 28C18 13 23 4 33 4C43 4 48 13 33 28Z" fill="#ffb831" stroke="currentColor" stroke-width="2"/><circle cx="33" cy="13" r="4.6" fill="#fff"/>',
+ bulb:'<path d="M18 36C18 26 9 29 9 17a15 15 0 1 1 30 0c0 12-9 9-9 19Z" stroke="currentColor" stroke-width="3.5" fill="#ffe67f"/><path d="M19 42H29" stroke="currentColor" stroke-width="4"/>',
+ restart:'<path d="M8 21A17 17 0 1 1 11 35 M8 7V21H22" stroke="currentColor" stroke-width="4"/>',
+ scroll:'<g stroke="#673916" stroke-width="2.3"><path fill="#ffeba1" d="M7 9H41V39H7Z"/><path fill="#55a778" d="M7 32L19 16L26 28L33 21L41 33Z"/><rect x="3" y="4" width="6" height="40" rx="2" fill="#dc7947"/><rect x="39" y="4" width="6" height="40" rx="2" fill="#dc7947"/></g><circle fill="#e75131" cx="30" cy="16" r="3.8"/>',
+ sound:'<path d="M5 19Q5 16 9 16H15L25 7Q28 5 28 10V38Q28 43 24 40L15 32H9Q5 32 5 29Z" fill="currentColor"/><path d="M34 17Q41 24 34 31M39 10Q51 24 39 38" stroke="currentColor" stroke-width="4.6"/>',
+ gear:'<path d="M19 5Q19 2 22 2H27Q30 2 30 6L31 9L35 11L39 10Q42 10 45 18L41 22V27L45 31Q44 36 40 39L35 37L30 40L29 45H19L17 40L13 37L8 39Q4 37 3 31L7 27V22L3 18Q4 12 9 9L14 11L18 9Z" fill="currentColor"/><circle cx="24" cy="24" r="8" fill="#fffbed"/>',
+ plus:'<path stroke="currentColor" stroke-width="6.2" d="M8 24H40M24 8V40"/>',
+ minus:'<path stroke="currentColor" stroke-width="6.2" d="M8 24H40"/>',
+ center:'<g stroke="currentColor" stroke-width="4"><circle cx="24" cy="24" r="15"/><path d="M24 3V9M24 39V45M3 24H9M39 24H45"/></g><circle fill="currentColor" cx="24" cy="24" r="6"/>',
+ close:'<path stroke="currentColor" stroke-width="6" d="M11 11L37 37M37 11L11 37"/>',
+ arrow:'<path stroke="currentColor" stroke-width="7" d="M18 10L32 24L18 38"/>',
+ camera:'<path fill="currentColor" d="M4 17Q4 13 9 13H14L18 7H30L35 13H40Q45 13 45 19V37Q45 42 39 42H9Q4 42 4 37Z"/><circle cx="24" cy="27" r="9" stroke="#fffcef" stroke-width="4"/>',
+ ticket:'<g transform="rotate(-19 24 24)" stroke="#9b4f1b" stroke-width="2.4"><path fill="#ff7150" d="M4 10H44V19Q36 24 44 29V38H4V29Q12 24 4 19Z"/><path stroke="#ffdd98" stroke-dasharray="3 4" d="M32 12V36"/><path stroke="none" fill="#ffef95" d="M20 15L23 21L30 22L25 26L26 33L20 30L14 33L15 26L10 22L17 21Z"/></g>',
+ book:'<g transform="rotate(-10 24 24)"><rect x="7" y="4" width="34" height="42" rx="5" fill="#123e61"/><rect x="8" y="3" width="32" height="40" rx="4" fill="#fff8c4" stroke="#143559" stroke-width="2"/><rect x="6" y="1" width="35" height="39" rx="5" fill="#2064a5" stroke="#143559" stroke-width="2"/><path d="M11 4V37" stroke="#3686bc" stroke-width="2"/><g color="#ffdc63" transform="translate(14 8) scale(.45)">'+paw+'</g><path d="M17 32H32" stroke="#ffdc63" stroke-width="2"/></g>',
+ album:'<rect x="8" y="5" width="32" height="38" rx="3" fill="#f5714a" stroke="#893d26" stroke-width="2.3" transform="rotate(-13 24 24)"/><g transform="rotate(10 24 24)"><rect x="10" y="5" width="34" height="39" rx="3" fill="#fff9e9" stroke="#895933" stroke-width="2"/><path d="M13 9H41V36H13Z" fill="#5dc9ff"/><circle cx="33" cy="16" r="4" fill="#ffde40"/><path fill="#3a9e67" d="M13 35V28L22 18L37 35"/><path fill="#8cc83e" d="M16 36L34 24L41 30V36"/></g>',
+ bus:'<rect x="8" y="4" width="32" height="39" rx="6" fill="#ffc22b" stroke="#865032" stroke-width="3"/><rect x="11" y="10" width="26" height="16" rx="3" fill="#2a6671"/><path d="M12 41V45M36 41V45" stroke="#41404e" stroke-width="6"/><circle cx="15" cy="34" r="3" fill="white"/><circle cx="33" cy="34" r="3" fill="white"/>',
+ star:'<path d="M24 4L31 17L45 19L35 29L37 44L24 37L11 44L13 29L3 19L17 17Z" fill="#ffda34" stroke="#db8811" stroke-width="3"/>'
+}
+icons.mute=icons.sound.split('/>')[0]+'/>'+'<path stroke="#e05439" stroke-width="4" d="M34 19L44 29M34 29L44 19"/>'
+icons.left='<g transform="rotate(180 24 24)">'+icons.arrow+'</g>'
+export const icon=name=>svg(icons[name])

@@ -1,0 +1,24 @@
+{
+  "name": "zoo-english",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "dev": "python3 -m http.server 4158 --bind 127.0.0.1 -d dist",
+    "tablet": "node tablet.js",
+    "package": "npm run build && node package-release.js"
+  },
+  "description": "漫游动物园 · 电脑与平板上的 2D 中文识字和英语启蒙乐园",
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "esbuild": "^0.25.10",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "javascript-obfuscator": "5.9.1"
+  }
+}

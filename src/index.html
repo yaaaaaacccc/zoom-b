@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>漫游动物园 · Zoo Explorer</title>
+<link rel="icon" href="data:,">
+<style>/*styles*/</style>
+</head>
+<body>
+<main id="game">
+<canvas id="world" aria-label="小小动物园 2D 绘本地图，可拖动、缩放，点动物识字或学英语"></canvas>
+<div id="pins"></div><div id="shortcuts"></div><button id="radar" data-a="map" aria-label="打开全园导览"></button>
+<header>
+<div id="brand" aria-label="Zoo Explorer 小小动物园漫游记"><b>Zoo</b><b>Explorer</b><i></i></div>
+<div id="back"></div>
+<nav id="tools"></nav>
+</header>
+<section id="journey" aria-label="园路导航" hidden></section>
+<div id="caption" aria-live="polite"></div>
+<div id="hint"></div>
+<div id="assist"></div>
+<aside id="side"></aside>
+<footer id="bag"></footer>
+<div id="panel"></div>
+<div id="fx"></div>
+<section id="voyage" aria-label="漫游动物园" hidden>
+ <canvas id="river" aria-label="沿河拖动画卷，点动物和景物学中文或英语" tabindex="0"></canvas>
+ <div class="titleScroll"></div>
+ <nav id="riverTools" aria-label="游园工具"></nav>
+ <div id="riverHint" hidden>Hello!</div>
+ <div id="riverBubble" hidden></div>
+ <div id="riverActions"></div>
+ <nav id="passage" aria-label="长卷漫游"></nav>
+ <button id="enterPark" data-a="town" aria-label="全园探索"></button>
+ <div id="panorama" aria-label="长卷全景" hidden></div>
+</section>
+<dialog id="pop"></dialog>
+<div id="loading"><strong>漫游动物园</strong><span>正在准备动物园…</span></div>
+</main>
+<script>/*bundle*/</script>
+</body>
+</html>

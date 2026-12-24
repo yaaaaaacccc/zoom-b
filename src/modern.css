@@ -1,0 +1,252 @@
+#voyage{--chinese:'PingFang SC','Microsoft YaHei',sans-serif}
+#loading{background:#e3f5ee;color:#0e685d}
+#loading strong{font-family:var(--chinese),sans-serif}
+.titleScroll{display:flex;align-items:center;gap:.25em;transform:none;font:900 clamp(26px,2.86vw,53px)/1.07 var(--chinese);color:#104b3b;filter:drop-shadow(0 3px 5px #153b3726);left:2.45%;top:3.25%}
+.titleScroll:before{inset:-.34em -.56em -.31em -.38em;background:#fffffff2;border-radius:1.2em;box-shadow:0 2px 1px #23594838,0 9px 20px #185a4717}
+.titleScroll .wordmark{display:block;text-align:left}
+.titleScroll .wordmark b{letter-spacing:.018em;text-shadow:none;-webkit-text-stroke:0;font-weight:900}
+.titleScroll .wordmark small{display:block;text-align:left;font:600 .47em/1 fredoka;color:#087d72;-webkit-text-stroke:0;letter-spacing:.065em;margin-top:.18em}
+.titleScroll .logoMark{position:relative;display:grid;place-items:center;width:1.47em;aspect-ratio:1;border-radius:50%;background:#067e63;color:white;transform:rotate(-12deg)}
+.titleScroll .logoMark svg{height:1em;width:1em}
+.titleScroll .logoMark:before{content:'';position:absolute;top:-6%;right:-5%;width:33%;height:29%;background:#a5d342;border-radius:90% 10%;border:2px solid white}
+#riverTools>button,#riverActions button,#passage,#enterPark{border:2px solid #fffe;background:#fffef9f5;box-shadow:0 3px 0 #25433438,0 7px 16px #314e3f35;color:#154c41}
+#riverTools>button{width:clamp(46px,4.2vw,60px);height:clamp(46px,4.2vw,60px)}
+#riverTools{top:3.35%;gap:clamp(7px,.9vw,15px)}
+#riverTools button[data-a=spread]{font:800 clamp(15px,1.25vw,23px) var(--chinese)}
+#enterPark{background:linear-gradient(155deg,#ffdb73,#ffba39);color:#492d0c;font:900 clamp(17px,1.45vw,24px) var(--chinese);box-shadow:inset 0 -3px #f4a730,0 3px 0 #8953189c,0 8px 20px #214a372e}
+#passage{padding:7px 9px}
+#whereNow strong{font-weight:900;letter-spacing:.02em;color:#1f4b40}
+#whereNow small{color:#506f60}
+#passage .dots button{background:#aec9be}
+#passage .dots button.here{background:#f58b26}
+.changeScene{color:#106c55;border:0;background:#dfefe9}
+#boatTour{background:#078468;box-shadow:inset 0 -3px #126049}
+#riverHint,#riverBubble{border:2px solid #fff;background:#fffef9;box-shadow:0 5px 0 #26795d3b,0 6px 18px #1529123d}
+#riverHint:after,#riverBubble:after{background:#fffef9;border-color:white;box-shadow:3px 3px #26795d3b}
+#riverBubble .speech{color:#305848;font-family:fredoka,'PingFang SC',sans-serif}
+#riverBubble .talker small{color:#6a786f;letter-spacing:.035em;font:600 15px/1.3 system-ui}
+#riverBubble .talker .cross{background:#e9f3ef;color:#366659}
+#riverBubble button[data-a=rRead]{color:white;background:#06846a;box-shadow:inset 0 -3px #02604e}
+#riverBubble .sayMore+.sayMore{margin-top:7px}
+#riverBubble button.performer{background:#e0f2ff;box-shadow:inset 0 -3px #bcddf4;color:#175975}
+#panorama{background:radial-gradient(ellipse at 50% 47%,#f9fffa,#e4f5ee 78%,#d4ebdf);box-shadow:none}
+#panorama .roll{border:0;background:#fff;padding:8px;box-shadow:0 12px 35px #1846372b;border-radius:17px}
+#panorama .roll:before,#panorama .roll:after{display:none}
+#panorama .rollClose{border:2px solid white;box-shadow:0 3px #16453233;color:#246456;background:white}
+#panorama .roll button span{color:#144839}
+#panorama .roll button small{color:#527766}
+#panorama .titleScroll{font-size:clamp(24px,min(4.5vw,7.7vh),62px)}
+#panorama .invitation{color:#236650}
+.language{display:inline-flex;align-items:center;border-radius:40px;gap:2px;padding:4px;background:#fffefaf7;box-shadow:0 3px 0 #24534940,0 7px 19px #2540373d;color:#205747;pointer-events:auto}
+.language button,#riverTools .language button{display:flex;gap:0;width:auto;height:clamp(38px,3.6vw,52px);border:0;border-radius:40px;box-shadow:none;background:none;font:800 clamp(15px,1.26vw,22px)/1.06 'PingFang SC','Microsoft YaHei',sans-serif;color:#29584d;padding:0 .9em}
+.language button[aria-pressed=true],#riverTools .language button[aria-pressed=true]{background:#057d65;color:white;box-shadow:inset 0 -2px #09544140}
+#tools .language button{height:calc(var(--size) - 8px);font-size:clamp(14px,1.1vw,18px)}
+#tools .language button span+span{display:none}
+.mandarin #whereNow small,.mandarin .wordmark small,.mandarin #panorama .roll button small{display:none}
+.mandarin #whereNow strong{font-size:clamp(18px,1.5vw,24px)}
+.mandarin .pin,.mandarin #back>span,.mandarin #caption .cue{font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-weight:800}
+.mandarin #caption small{font:600 .61em system-ui;color:#346d60}
+.mandarin .wordmark b{font-size:.95em}
+.mandarin #riverBubble .talker button:first-child{font-size:26px;font-weight:800;line-height:1.3}
+.mandarin .tile small{font:550 14px system-ui;color:#45806d}
+dialog.reader,dialog.atlas{background:#f4faf6;color:#154a3d}
+dialog.atlas .language{margin:8px auto 15px}
+.reader .glyphs{display:flex;justify-content:center;gap:clamp(4px,1vw,12px);margin:16px auto}
+.glyphs button{font:600 clamp(30px,8.8vw,54px)/1.25 'Kaiti SC','STKaiti','Songti SC',serif;flex-direction:column;gap:.04em;min-width:1.51em;background:white;color:#194f45;border:2px solid #cee2da;box-shadow:0 3px #bed9cf;border-radius:16px;padding:.16em .12em}
+.glyphs button.chosen,.glyphs button.right{background:#d6f8e7;border-color:#1b9d73;color:#116250;box-shadow:0 3px #18785d}
+.glyphs button.miss{background:#fff0d6;border-color:#dba848}
+.glyphs small{font:600 clamp(13px,3.5vw,19px)/1.35 system-ui;color:#25705b}
+.glyphs.quiz button{min-height:1.55em}
+.readAll,.reader .readTest{font:800 18px/1.32 'PingFang SC',sans-serif;padding:10px 19px;color:white;background:#047c63;border-radius:42px;box-shadow:0 3px #0c5c46}
+.reader .practice{background:white;margin:16px auto;padding:8px 14px;border-radius:16px}
+.reader .practice button{width:100%;display:flex;gap:13px;text-align:left;white-space:normal;font-size:19px;line-height:1.54;padding:8px 0}
+.reader .practice button+button{border-top:1px solid #e3eee8}
+.reader .practice i{font:700 14px/1.4 'PingFang SC',sans-serif;border-radius:8px;background:#e8f5ef;padding:4px 6px;flex:none;color:#237260}
+.reader .practice span{flex:1}
+.reader .practice em{font-style:normal;color:#b25112}
+.reader .practice svg,.readAll svg,.reader .readTest svg{width:22px;height:22px}
+.reader .readTest{background:#ffce54;color:#563507;box-shadow:0 3px #cc8b14}
+.reader #letterNote{font-size:16px;line-height:1.4;color:#187055;margin:4px 0}
+.reader .readTip{margin-top:14px;display:block;color:#4d7166;font-size:14px}
+@media(max-width:1000px){
+ #riverTools .language button span+span{display:none}
+ #tools .language button{padding:0 .68em}
+ #back>span{font-size:17px}
+}
+@media(max-width:820px){
+ #riverTools>button,#riverTools button[data-a=spread]{width:42px;height:42px}
+ #riverTools button[data-a=spread] span{display:none}
+ #riverTools .language button{height:34px;padding:0 .75em}
+ #riverActions,#enterPark,#passage{bottom:15px}
+ .titleScroll{font-size:22px}
+ #game.inside #location{display:none}
+}
+@media(max-width:620px){
+ #riverTools{top:17px;right:3%;gap:6px}
+ .titleScroll{top:21px;left:4.3%;font-size:clamp(17px,4.9vw,22px)}
+ #riverTools>button,#riverTools button[data-a=spread]{width:36px;height:36px;font-size:13px}
+ #riverTools .language{position:absolute;top:49px;right:0;padding:3px}
+ #riverTools .language button{font-size:14px}
+ #riverTools .language button span+span{display:inline}
+ #riverActions,#enterPark{bottom:calc(90px + env(safe-area-inset-bottom))}
+ #enterPark{height:46px;right:4%;font-size:16px}
+ #tools{gap:5px}
+ #tools .language button{height:31px;padding:0 9px;font-size:14px}
+ #tools>.btn{height:37px;width:37px}
+ #game:not(.inside) #brand{font-size:17px}
+ #panorama .roll{padding:0;box-shadow:none;background:none}
+ #panorama .roll button{border:2px solid #fff}
+ #panorama .titleScroll{top:auto;font-size:min(6.8vw,4vh)}
+ #panorama .roll button span{background:#fffffff4}
+ #riverBubble{padding:10px 15px}
+ .reader .practice button{font-size:17px;gap:9px}
+}
+@media(max-width:620px) and (max-height:705px){
+ #riverActions{top:66px;bottom:auto}
+ #enterPark{top:auto;bottom:85px;height:40px}
+ #riverActions button{width:38px;height:38px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #riverActions,#enterPark,#passage{bottom:8px;top:auto}
+ #riverBubble{padding:8px 14px}
+ #riverBubble .sayMore{margin-top:6px}
+ #riverTools .language button span+span{display:none}
+ #riverTools .language{position:relative;top:auto}
+ #riverTools>button,#riverTools button[data-a=spread]{width:37px;height:37px}
+ #riverTools{top:10px}
+ #reader .glyphs{margin:6px auto}
+}
+@media(max-width:360px){
+ #riverTools>button,#riverTools button[data-a=spread]{width:32px;height:32px}
+ #riverTools .language button{padding:0 .6em}
+ #tools .language button{padding:0 6px}
+ #game:not(.inside) #brand{font-size:14px}
+ #tools>.btn{height:33px;width:33px}
+}
+
+/* Keep the stage controls easy to tap at tablet sizes. */
+@media(min-width:641px){
+ .language button,#riverTools .language button,#tools .language button{min-height:44px;min-width:58px}
+ #riverTools>button,#riverTools button[data-a=spread],.changeScene,#boatTour{min-width:46px;min-height:46px}
+ #riverBubble .sayMore,#riverBubble .speech,#riverBubble .talker button,.talker .cross,dialog .exit{min-height:44px}
+ .talker .cross,dialog .exit{min-width:44px}
+ #game.inside #caption{max-width:min(61vw,calc(100vw - 564px))}
+ #game.inside #location{max-width:16vw}
+ #game.inside #location small{display:block}
+ #passage .dots{gap:19px}
+ #passage .dots button:after{inset:-7px -9px}
+}
+@media(min-width:730px) and (max-width:1000px){
+ #riverTools .language button span+span{display:inline}
+ #boatTour span{display:inline}
+ #boatTour{padding:0 .9em;width:auto}
+}
+@media(min-width:970px) and (max-width:1050px){
+ #riverActions span{display:inline}
+ #riverActions button{width:auto;padding:0 .87em;border-radius:38px}
+}
+@media(min-width:641px) and (max-width:1000px) and (orientation:landscape){
+ #game.inside #location{display:none}
+ #game.inside #caption{left:36%;max-width:min(50vw,calc(100vw - 375px))}
+}
+@media(min-width:641px) and (orientation:portrait){
+ #caption,#game.inside #caption{top:calc(4.5% + var(--size));max-width:86%}
+ #game.inside #location{display:block;max-width:39vw}
+ #game.inside #location small{font-size:.72em}
+ #tools .language button span+span{display:inline}
+}
+.reader .glyphs{align-items:center}
+.reader .glyphs .picture{width:120px;min-width:0;padding:0;box-shadow:none;background:none;border:0}
+.reader .glyphs .picture canvas{width:100%;height:auto;display:block}
+@media(max-height:675px){
+ dialog.reader{padding:17px 20px 19px;max-height:96vh}
+ .reader .glyphs,.reader .practice{margin:9px auto}
+ .reader .readTip{margin-top:9px}
+ .reader .glyphs .picture{width:95px}
+}
+@media(min-width:641px) and (orientation:portrait){
+ #game.inside #side:has(>button:nth-child(4)){
+  top:auto;right:0;bottom:16%;translate:0;width:100%;display:flex;justify-content:center;gap:12px
+ }
+ #game.inside #side:has(>button:nth-child(4)) button{min-height:46px;font-size:16px}
+}
+
+/* Zoo paths share a small control strip between the two camera modes. */
+#game:not(.inside) #brand{display:none}
+#journey{position:absolute;inset:0;pointer-events:none;--mint:#067b64;--dark:#174c40;--lift:0 3px 0 #1f49343d,0 7px 19px #1e382e29;color:var(--dark)}
+#viewModes,#mission,.paths,.returnRoad,.newRoad{
+ position:absolute;display:flex;align-items:center;gap:4px;border:2px solid white;border-radius:38px;padding:4px;background:#fffef8f7;box-shadow:var(--lift)
+}
+#viewModes{top:max(env(safe-area-inset-top),clamp(16px,2vw,30px));left:2%}
+#journey button{min-height:44px;font:800 clamp(15px,1.17vw,21px)/1.2 'PingFang SC','Microsoft YaHei',sans-serif;padding:0 .9em;gap:.38em;transition:background-color .18s,scale .15s;border-radius:34px}
+#viewModes button{height:max(44px,calc(var(--size) - 11px))}
+#viewModes button[aria-pressed=true],.paths button.advance{background:#077c63;color:white;box-shadow:inset 0 -2px #104f4133}
+#journey .paths{bottom:4%;left:50%;translate:-50% 0;padding:6px;gap:8px}
+#journey .stroll button{min-height:clamp(46px,4.24vw,62px);font-size:clamp(16px,1.34vw,22px)}
+#journey .stroll .advance{padding:0 1.56em}
+#journey .routeArrow{height:1.4em;width:1.4em}
+#game #radar{border-radius:23px;border:4px solid #fffef5;box-shadow:0 3px #315e4245,0 7px 18px #22412835;top:calc(4.9% + var(--size))}
+#game:not(.inside) #shortcuts button{background:#fffffaf5;color:#164e3e;min-height:44px;box-shadow:0 3px #315e4245,0 7px 18px #22412835}
+#game #shortcuts button[data-a=v8]{background:#ffcf51;color:#553409;box-shadow:inset 0 -3px #eba834,0 3px #845c2399}
+#game #shortcuts button[data-a=v8] svg{width:1.6em;height:1.6em}
+.isWalking :is(#side,#panel,#pins,#bag),.seeking :is(#shortcuts,#bag,#panel,#pins),.seeking #tools [data-a=map]{display:none}
+#game.isWalking #shortcuts{bottom:4%;display:flex;flex-direction:row;gap:10px}
+#game.isWalking #shortcuts button{min-height:52px;font-size:clamp(15px,1.28vw,20px)}
+#game.isWalking #shortcuts button[data-a=v8]{position:fixed;right:2.2%;bottom:4%;padding:0 1.23em;min-height:58px}
+#game.isWalking #shortcuts button[data-a=v9]{display:none}
+#game.isWalking.seeking #shortcuts{display:none}
+#game.isWalking #radar{width:clamp(118px,11.35vw,180px)}
+#game #mission{top:2%;left:50%;translate:-50% 0;gap:6px;min-height:66px;padding:4px 14px 4px 8px}
+#mission canvas{height:52px;width:57px}
+#journey #mission button{gap:.5em;padding:0;font-size:clamp(18px,1.48vw,27px);text-align:left;line-height:1.24;font-weight:900}
+#mission small{font-size:13px;color:#477365}
+#mission button svg{width:1.17em;color:#047e65}
+#mission strong{padding-left:16px;white-space:nowrap}
+#mission .awards{display:flex;align-items:center;padding-left:7px;border-left:1px solid #17503b23}
+#mission .awards span{display:flex;opacity:.29;filter:grayscale(1)}
+#mission .awards span.lit{opacity:1;filter:none}
+#mission .awards svg{width:1.61em;height:1.61em}
+#journey .routePick{padding:0!important;min-width:52px;min-height:52px;position:relative;background:#08795e;color:#fff}
+#journey .routePick svg{width:29px;height:29px;transform:rotate(calc(var(--turn) - var(--facing,0rad)))}
+#journey .routePick span{position:absolute;right:-1px;bottom:0;font-size:12px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fbf9e7;color:#245849}
+#journey .routePick.suggest,#journey .hintRoad{background:#ffcf51;color:#583414;box-shadow:inset 0 -3px #e7a632}
+#journey .routeHelp{position:absolute;left:50%;translate:-50% 0;bottom:calc(100% + 9px);font:700 15px 'PingFang SC',sans-serif;white-space:nowrap;padding:.42em 1.12em;color:white;background:#104f43e8;border-radius:30px}
+#journey .hintRoad{min-height:50px}
+#journey .returnRoad,#journey .newRoad{padding:0 1em;min-height:48px;bottom:4%;left:2.1%}
+#journey .newRoad{left:auto;right:2.1%}
+.seeking:not(.isWalking) #side{bottom:calc(4% + 63px)}
+.seeking #hint{bottom:24%;font-size:17px}
+#game .pin{font-size:clamp(14px,1.22vw,21px);background:#fffef8;color:#224c3e;box-shadow:0 2px #27543854,0 4px 10px #21442c38}
+#game .pin.smallPin{font-size:clamp(12px,1vw,16px)}
+#game .pin:before{inset:-4px -2px}
+#game .pin.special[data-a=v8]{color:#473513;background:#ffda65}
+#game .pin.special[data-a=v8]:after{background:#ffda65}
+@media(max-width:1120px){
+ #game #mission{top:calc(3% + var(--size) + 7px);min-height:56px}
+ #mission canvas{height:44px;width:48px}
+ #game.isWalking #shortcuts button[data-a=atlas0]{display:none}
+ #game.isWalking #shortcuts button[data-a=v8]{padding:0 .75em;min-height:53px}
+ #journey .routePick{min-width:46px;min-height:46px}
+}
+@media(max-width:880px){
+ #journey button{padding:0 .7em}
+ #journey .stroll button{padding:0 .46em}
+ #journey .stroll .advance{padding:0 1em}
+ #game #tools .language button span+span{display:none}
+ #game #mission{top:calc(4% + var(--size) + 13px)}
+ #game #radar,#game.isWalking #radar{width:103px}
+ #journey .paths{gap:5px}
+ #game.isWalking #shortcuts button[data-a=v8]{font-size:14px}
+ #journey .returnRoad,#journey .newRoad{font-size:14px;padding:0 .55em}
+}
+header #tools{margin-left:auto}
+#game.seeking #viewModes button{padding:0 .72em}
+@media(max-width:980px){
+ #game #viewModes button{font-size:14px;padding:0 .64em}
+}
+#mission .goalNeedle{flex:none;color:#087665;background:#d7efe3;border-radius:50%;display:grid;place-items:center;width:32px;height:32px}
+#journey #mission .goalNeedle svg{transform:rotate(var(--target,0rad));width:25px}
+#mission button span{max-width:185px;white-space:normal}
+@media(min-width:1121px) and (max-width:1280px){
+ #mission button span{max-width:136px}
+}
