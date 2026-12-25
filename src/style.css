@@ -2,8 +2,8 @@
 :root{font-family:nunito,'PingFang SC','Microsoft Yahei',sans-serif;font-weight:800;color:#264840;--ink:#254639;--cream:#fffbed;--size:clamp(46px,4.5vw,62px)}
 body{margin:0;background:#95d75b}
 #game,#world,#pins,#fx{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none}
-#world{cursor:grab}
-#world:active{cursor:grabbing}
+#world{cursor:pointer;image-rendering:pixelated;image-rendering:crisp-edges}
+#game.inside #world{image-rendering:auto}
 #pins,header,#fx{pointer-events:none}
 button{color:inherit;font:inherit;cursor:pointer;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;white-space:nowrap;touch-action:manipulation;transition:scale .15s,filter .15s;pointer-events:auto}
 button:active{scale:.92!important}
@@ -175,9 +175,9 @@ img{width:100%;display:block}
 #shortcuts{position:absolute;left:2.12%;bottom:calc(5.6% + var(--size));display:flex;flex-direction:column;gap:11px;align-items:start}
 #shortcuts .plain{color:#265441;font-size:clamp(14px,1.16vw,21px);padding:.41em .79em;gap:5px}
 #shortcuts svg{width:1.15em;height:1.15em}
-#radar{position:absolute;right:2.1%;top:calc(5.7% + var(--size));width:clamp(110px,10vw,164px);aspect-ratio:70/57;border-radius:19px;overflow:hidden;box-shadow:0 4px #dec594,0 6px 8px #2c481854;border:4px solid #fffcda;background:#9bd864}
+#radar{position:absolute;right:2.1%;top:calc(5.7% + var(--size));width:clamp(110px,10vw,164px);aspect-ratio:92/70;border-radius:19px;overflow:hidden;box-shadow:0 4px #dec594,0 6px 8px #2c481854;border:4px solid #fffcda;background:#9bd864}
 #radar svg,.mapPlan svg{width:100%;height:100%}
-.mapPlan{position:relative;aspect-ratio:70/57;max-height:39vh;margin:12px auto 15px;border-radius:15px;overflow:hidden}
+.mapPlan{position:relative;aspect-ratio:92/70;max-height:39vh;margin:12px auto 15px;border-radius:15px;overflow:hidden}
 .mapPlan button{position:absolute;translate:-50% -50%;background:#fffbe7;padding:4px 7px;border-radius:16px;font-size:14px;box-shadow:0 2px 3px #4122;white-space:nowrap}
 .tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding-bottom:9px}
 .tabs>button{font-size:15px;padding:7px 10px}

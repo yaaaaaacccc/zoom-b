@@ -1,5 +1,5 @@
-import {choices,roadGame,solveRoad,signed,advance} from './maze.js'
-import {nameOf} from './language.js'
+import {choices,roadGame,solveRoad,signed} from './maze.js'
+import {nameOf,chinese} from './language.js'
 import {speak,ding,tone,stop} from './audio.js'
 import {findWord} from './data.js'
 import {icon} from './icons.js'
@@ -9,17 +9,55 @@ const $=id=>document.getElementById(id)
 const arrow='<svg class="routeArrow" viewBox="0 0 32 32"><path d="M16 27V5M6 15L16 5L26 15" stroke="currentColor" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const button=(cmd,title,inner,cls='')=>'<button class="'+cls+'" data-a="'+cmd+'" aria-label="'+title+'" title="'+title+'">'+inner+'</button>'
 const label=(walk)=>'<div id="viewModes" role="group" aria-label="游园视角">'+
- [['street','步行视角',walk],['aerial','俯瞰地图',!walk]].map(([a,b,on])=>'<button data-a="'+a+'" aria-pressed="'+on+'">'+icon(a==='street'?'steps':'map')+b+'</button>').join('')+'</div>'
+ [['street','第三视角',walk],['aerial','俯瞰地图',!walk]].map(([a,b,on])=>'<button data-a="'+a+'" aria-pressed="'+on+'">'+icon(a==='street'?'steps':'map')+b+'</button>').join('')+'</div>'
 const lines=['Go straight!','Turn right!','Go back!','Turn left!']
 const directions=['向前','向右','向后','向左']
 const relative=(angle,heading)=>(Math.round(signed(angle-heading)/(Math.PI/2))+4)%4
 
 export function explore({view,hint,remember,spark,extra,panel}){
- let game=null,picked=null,round=0
+ let game=null,picked=null,round=0,nearInfo=null
  const nav=$('journey')
  const options=()=>choices(view.position,game)
  const goal=()=>game?.goals[game.step]
  const heading=()=>view.walking?view.facing:0
+
+ function bindJoystick(){
+  const pad=nav.querySelector('#joystick')
+  if(!pad)return
+  const knob=pad.querySelector('.joyKnob')
+  let pid=null
+  const update=e=>{
+   const r=pad.getBoundingClientRect()
+   const cx=r.left+r.width/2,cy=r.top+r.height/2,maxR=r.width*.38
+   const dx=e.clientX-cx,dy=e.clientY-cy
+   const d=Math.hypot(dx,dy)
+   const scale=d>maxR?maxR/d:1
+   const kx=dx*scale,ky=dy*scale
+   knob.style.transform='translate('+kx+'px,'+ky+'px)'
+   view.setJoystick(kx/maxR,ky/maxR,true)
+  }
+  const reset=()=>{
+   pid=null
+   knob.style.transform='translate(0px,0px)'
+   view.setJoystick(0,0,false)
+  }
+  pad.onpointerdown=e=>{
+   e.stopPropagation()
+   pid=e.pointerId
+   pad.setPointerCapture(pid)
+   update(e)
+  }
+  pad.onpointermove=e=>{if(e.pointerId===pid)update(e)}
+  pad.onpointerup=e=>{if(e.pointerId===pid)reset()}
+  pad.onpointercancel=e=>{if(e.pointerId===pid)reset()}
+ }
+
+ function nearMarkup(){
+  if(!nearInfo||!view.walking)return ''
+  const title=chinese()?nearInfo.label:(nearInfo.en+' · '+nearInfo.label)
+  return button('nearInteract',title,(nearInfo.type==='bus'?icon('bus'):icon('paw'))+'<span>'+title+'</span>','nearAction primary')
+ }
+
  function layout(){
   const street=view.walking
   $('game').classList.toggle('isWalking',street)
@@ -34,22 +72,49 @@ export function explore({view,hint,remember,spark,extra,panel}){
     '<div class="awards">'+game.goals.map((p,i)=>'<span class="'+(i<game.step?'lit':'')+'">'+icon('star')+'</span>').join('')+'</div></div>'
    if(target)controls=button('quitRoad','退出迷宫',icon('left')+'退出迷宫','returnRoad')
    if(target){
-    const available=options()
-    const buttons=available.map((lane,i)=>{
-     return '<button class="routePick '+(lane===picked?'suggest':'')+'" data-a="lane'+i+'" data-yaw="'+lane.angle+'" aria-label="路口 '+(i+1)+'" style="--turn:'+lane.angle+'rad">'+arrow+'<span>'+(i+1)+'</span></button>'
-    }).join('')
-    controls+='<div class="paths"><div class="routeHelp">'+(view.moving?'正在前进…':picked?'沿着金色箭头走':'选择路口方向')+'</div>'+buttons+
-     button('clue','提示',icon('bulb')+'提示','hintRoad')+'</div>'+
-     button('again','换一局',icon('restart')+'换一局','newRoad')
+    if(street){
+     controls+='<div id="joystick" aria-label="方向摇杆"><div class="joyBase"><span></span></div><div class="joyKnob"></div></div>'+
+      '<div class="paths freeMaze">'+button('clue','提示',icon('bulb')+'提示','hintRoad')+button('again','换一局',icon('restart')+'换一局','newRoadBtn')+'</div>'
+    }else{
+     const available=options()
+     const buttons=available.map((lane,i)=>{
+      return '<button class="routePick '+(lane===picked?'suggest':'')+'" data-a="lane'+i+'" data-yaw="'+lane.angle+'" aria-label="路口 '+(i+1)+'" style="--turn:'+lane.angle+'rad">'+arrow+'<span>'+(i+1)+'</span></button>'
+     }).join('')
+     controls+='<div class="paths"><div class="routeHelp">'+(view.moving?'正在前进…':picked?'沿着金色箭头走':'点地图路口或切换第三视角自由走动')+'</div>'+buttons+
+      button('clue','提示',icon('bulb')+'提示','hintRoad')+'</div>'+
+      button('again','换一局',icon('restart')+'换一局','newRoad')
+    }
    }else controls+='<div class="paths complete">'+button('again','再走一次','再走一次','hintRoad')+button('quitRoad','继续游园','继续游园')+'</div>'
   }else if(street){
-   controls='<div class="paths stroll">'+button('lookLeft','向左看',icon('left')+'<span>左看</span>')+
-    button('ahead','前进',arrow+'前进','advance')+button('lookRight','向右看','<span>右看</span>'+icon('arrow'))+'</div>'
+   controls='<div id="joystick" aria-label="方向摇杆"><div class="joyBase"><span></span></div><div class="joyKnob"></div></div>'+
+    '<div id="nearSlot">'+nearMarkup()+'</div>'+
+    '<div class="freeHint">摇杆 / WASD / 点击地面自由走动</div>'
   }
   nav.innerHTML=label(street)+mission+controls
   if(target)thumbnail(nav.querySelector('canvas'),target.row[0])
+  bindJoystick()
   view.invalidate()
  }
+
+ function reachGoal(){
+  if(!game||!goal())return
+  const reached=game.goals[game.step]
+  game.step++
+  picked=null
+  const last=reached.row
+  remember(last[0]);ding(true);speak(nameOf(last))
+  if(!goal()){spark();extra(8);hint('三颗星全部收集完成！')}
+  else hint('找到'+last[1]+'了！再找一找'+goal().row[1]+'。')
+  layout()
+ }
+
+ view.onGoalReach(reachGoal)
+ view.onNear(info=>{
+  nearInfo=info
+  const slot=nav.querySelector('#nearSlot')
+  if(slot)slot.innerHTML=nearMarkup()
+ })
+
  function clear(){
   game=picked=null;view.setTrial(null);nav.hidden=true;nav.innerHTML=''
   $('game').classList.remove('seeking','isWalking')
@@ -64,15 +129,16 @@ export function explore({view,hint,remember,spark,extra,panel}){
   while(game.goals[0].node===previous&&round%5)
   view.setTrial(game)
   layout()
-  hint(view.walking?'跟着路口箭头，找齐三只动物':'点路上的绿色箭头，避开红色路障',2700)
+  hint(view.walking?'自由移动避开路障，收集三颗星星':'点路上的绿色箭头，或切回第三视角自由走动',2800)
   speak(findWord(goal().row))
  }
  function clue(){
-  if(!goal()||view.moving)return
+  if(!goal())return
   picked=solveRoad(view.position,goal().node,game)[0]
+  if(!picked)return
   view.point(picked);layout()
-  const dir=relative(picked.angle,heading())
-  hint(view.walking?'镜头已转向下一条路':'沿金色虚线'+directions[dir]+'走',1400)
+  const dir=relative(picked.angle,0)
+  hint(view.walking?'地面已标出金色指引路线':'沿金色虚线'+directions[dir]+'走',1800)
   speak(lines[view.walking?0:dir])
  }
  function move(lane){
@@ -83,49 +149,41 @@ export function explore({view,hint,remember,spark,extra,panel}){
   picked=null;hint('')
   view.take(lane,()=>{
    if(game){
-    if(advance(game,lane)){
-     const last=game.goals[game.step-1].row
-     remember(last[0]);ding(true);speak(nameOf(last))
-     if(!goal()){spark();extra(8);hint('三颗星全部收集完成！')}
-     else hint('找到'+last[1]+'了！再找一找'+goal().row[1]+'。')
-    }else if(options().length===1)hint('这里是尽头，原路返回吧')
+    if(goal()?.node===lane.to){
+     reachGoal()
+     return
+    }else if(options().length===1)hint('这里是尽头，掉头返回吧')
    }
    layout()
   })
   if(game)layout()
  }
- function forward(offset=0){
-  if(view.moving)return
-  const facing=heading()+offset
-  const next=options().sort((a,b)=>Math.abs(signed(a.angle-facing))-Math.abs(signed(b.angle-facing)))[0]
-  if(!next)return
-  if(Math.abs(signed(next.angle-facing))>1.29){
-   view.point(next);hint('转向路口，再点前进');return
-  }
-  move(next)
- }
+ function forward(){return false}
  function handle(a){
   if(a==='street'||a==='aerial'){switchTo(a==='street');return true}
   if(a==='v8'||a==='again'){start();return true}
   if(a==='quitRoad'){stop();view.cancel();clear();hint('');panel();return true}
   if(a==='missionWord'){if(goal())speak(findWord(goal().row));return true}
   if(a==='clue'){clue();return true}
-  if(a==='ahead'){forward();return true}
-  if(a==='lookLeft'||a==='lookRight'){if(!view.moving)view.look(a==='lookLeft'?-Math.PI/4:Math.PI/4);return true}
+  if(a==='nearInteract'){view.interactNear();return true}
   if(a.startsWith('lane')){move(options()[Number(a.slice(4))]);return true}
   return false
  }
  function key(e){
   if(nav.hidden||e.metaKey||e.ctrlKey||e.altKey)return false
-  const n=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key)
-  if(game&&/^[1-5]$/.test(e.key)){move(options()[Number(e.key)-1]);return true}
-  if(n<0)return false
-  if(game)forward(n*Math.PI/2)
-  else if(view.walking){
-   if(n===0)forward()
-   else if(!view.moving)view.look(n===1?Math.PI/4:n===2?Math.PI:-Math.PI/4)
-  }else return false
-  return true
+  if(game&&/^[1-5]$/.test(e.key)&&!view.walking){move(options()[Number(e.key)-1]);return true}
+  if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){
+   if(view.walking){view.setKey(e.code,true);return true}
+  }
+  if((e.code==='Space'||e.code==='Enter')&&view.walking){
+   view.interactNear();return true
+  }
+  return false
  }
- return {layout,start,clear,handle,switchTo,forward,move,key,get active(){return !!game}}
+ function keyUp(e){
+  if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){
+   view.setKey(e.code,false)
+  }
+ }
+ return {layout,start,clear,handle,switchTo,forward,move,key,keyUp,get active(){return !!game}}
 }

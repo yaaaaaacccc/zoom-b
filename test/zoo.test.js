@@ -210,3 +210,27 @@ test('All 72 animals and extra poses have distinct, valid cutout bounds',()=>{
   frames[i].forEach(([x,y,r,b],j)=>assert.ok(x>=0&&x<r&&r<=w&&y>=0&&y<b&&b<=h,group[j]))
  }
 })
+
+import {createWorldField} from '../src/sdfField.js'
+import {bridges,terraces,waterfalls,scenicLandmarks} from '../src/trails.js'
+test('2.5D SDF walkability, elevation terraces, bridges, barriers and A* pathfinding',()=>{
+ assert.ok(bridges.length>=12&&terraces.length>=6&&waterfalls.length>=2&&scenicLandmarks.length>=7)
+ const field=createWorldField()
+ for(const key of ['gate','south','north','east','west','qinling','waterfall','bambooSkywalk','lighthouse','sunsetMesa','canopyBridge']){
+  const [x,z]=nodes[key]
+  assert.ok(field.canStand(x,z),key+' should be walkable')
+ }
+ assert.equal(field.canStand(-23.6,-4.3),false)
+ assert.ok(field.sample(-23.6,-4.3).waterDist<=0)
+ const bridgeSample=field.sample(-5.96,.688)
+ assert.ok(bridgeSample.onBridge&&bridgeSample.elev>0.2&&field.canStand(-5.96,.688))
+ assert.ok(field.sample(4.2,-36.8).elev>0.5)
+ const pathToWaterfall=field.findPath(...nodes.gate,...nodes.waterfall)
+ assert.ok(pathToWaterfall.length>5)
+ const pathToLighthouse=field.findPath(...nodes.gate,...nodes.lighthouse)
+ assert.ok(pathToLighthouse.length>5)
+ const game=roadGame('gate',42)
+ const [bx,bz]=halfWay(game.barriers[0])
+ field.setBarriers(game.barriers)
+ assert.equal(field.canStand(bx,bz),false)
+})

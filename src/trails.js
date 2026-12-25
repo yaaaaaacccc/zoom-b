@@ -96,3 +96,62 @@ routes.push(
  ['birch',[5.81,-25.63],'bamboo','show']
 )
 ponds.push([-2.64,-20.79,1.97,2.05],[2.73,-26.73,1.48,1.04])
+
+// Expanded 2.5D outer biome loops, elevated terraces, waterfalls, bridges and coastal pier.
+Object.assign(extension,{
+ sunsetMesa:[-34.5,-16.5],baobab:[-36.2,-7.2],
+ canopyBridge:[-33.5,4.2],fernHollow:[-33.8,14.5],southGarden:[-16.5,19.8],
+ eastGarden:[15.5,20.5],coralPier:[36.5,14.2],lighthouse:[38.8,3.5],tidePool:[38.2,-9.5],
+ bambooSkywalk:[16.8,-37.5],waterfall:[4.2,-36.8],alpineDeck:[-9.5,-34.5],cloudBridge:[-19.8,-29.2]
+})
+routes.push(
+ ['bear','cloudBridge','alpineDeck','waterfall','bambooSkywalk','marsh'],
+ ['lookout','alpineDeck'],['qinling','waterfall'],['birch','waterfall'],['mount','bambooSkywalk'],
+ ['ridge','sunsetMesa','baobab','rainCross'],
+ ['rainCross','canopyBridge','fernHollow','bay'],
+ ['fernHollow','southGarden','westLoop'],['southGarden','exit','eastGarden','swan'],
+ ['wetland','coralPier','lighthouse','tidePool','reptiles'],['dolphin','lighthouse']
+)
+waterways.push(
+ [[4.2,-42.5],[4.2,-34.2],[2.73,-26.73],[.5,-22.8],[-2.64,-20.79],[-6.6,-15.5],[-6.8,-4.5]],
+ [[35,-1.4],[41.5,3.5],[40.5,11.5],[36.5,16.8],[27.5,19.2],[19.1,16.056]],
+ [[-34.885,14.47],[-39.5,11.2],[-38.2,3.8],[-35.5,-3.2],[-43,-8]]
+)
+ponds.push([4.2,-33.8,2.7,1.85],[39.2,4.2,4.2,5.6],[-36.8,3.8,3.0,3.8],[-14.2,21.5,3.6,2.2])
+
+// 2.5D terrain elevation zones (x, z, rx, rz, height, kind) and scenic waterfalls/bridges.
+export const terraces=[
+ [4.2,-38.5,8.5,5.5,1.05,'rock'],
+ [13.5,-32.5,10.5,7.0,.72,'bamboo'],
+ [-9.5,-33.5,8.0,5.2,.68,'pine'],
+ [-34.5,-14.0,8.2,7.5,.58,'savanna'],
+ [-21.5,-21.5,6.8,5.2,.45,'rock'],
+ [-1.2,-27.2,6.4,4.8,.42,'forest']
+]
+export const waterfalls=[
+ {x:4.2,z:-36.2,w:2.4,topH:1.05,botH:-.08},
+ {x:-35.5,z:2.4,w:1.8,topH:.48,botH:-.08}
+]
+export const bridges=[
+ {x:-5.96,z:.688,angle:0,len:2.8,w:1.55,kind:'wood'},
+ {x:-6.138,z:6.39,angle:0,len:2.8,w:1.55,kind:'wood'},
+ {x:18.67,z:-4.17,angle:0,len:2.8,w:1.55,kind:'wood'},
+ {x:20.65,z:6.275,angle:1.57,len:2.8,w:1.55,kind:'wood'},
+ {x:-24.33,z:1.06,angle:-.18,len:2.8,w:1.55,kind:'wood'},
+ {x:-14.09,z:4.18,angle:1.57,len:2.7,w:1.5,kind:'wood'},
+ {x:14.24,z:.15,angle:1.57,len:2.7,w:1.5,kind:'wood'},
+ {x:14.833,z:4.36,angle:1.57,len:2.7,w:1.5,kind:'wood'},
+ {x:-33.6,z:4.1,angle:1.45,len:4.2,w:1.7,kind:'rope'},
+ {x:37.6,z:12.6,angle:.95,len:4.4,w:1.8,kind:'pier'},
+ {x:3.2,z:-32.8,angle:1.32,len:3.6,w:1.65,kind:'stone'},
+ {x:16.2,z:-34.8,angle:.4,len:4.2,w:1.65,kind:'bamboo'}
+]
+export const scenicLandmarks=[
+ {kind:'waterfallDeck',x:6.2,z:-36.2,name:'Waterfall Deck',cn:'瀑布观景台'},
+ {kind:'bambooPavilion',x:16.8,z:-37.5,name:'Bamboo Skywalk',cn:'竹海栈道亭'},
+ {kind:'lookoutTower',x:-9.5,z:-34.5,name:'Alpine Lookout',cn:'松林瞭望台'},
+ {kind:'baobabTree',x:-36.2,z:-7.2,name:'Baobab Oasis',cn:'猴面包树绿洲'},
+ {kind:'lighthouse',x:38.8,z:3.5,name:'Coral Lighthouse',cn:'珊瑚灯塔'},
+ {kind:'picnicPlaza',x:-16.5,z:19.8,name:'South Picnic Lawn',cn:'南苑野餐坪'},
+ {kind:'flowerArch',x:15.5,z:20.5,name:'East Flower Lawn',cn:'东苑花径'}
+]

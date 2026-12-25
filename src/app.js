@@ -213,7 +213,7 @@ function mini(tab=0){
   return btn(a,chinese()?cn:label+' '+cn,'<i style="color:'+(v.tone||'#169777')+'">'+icon(i>=6?'star':'paw')+'</i><span>'+(chinese()?cn:label+'<small>'+cn+'</small>')+'</span>','tile')
  }).join('')
  const plan=tab?'':'<div class="mapPlan">'+$('radar').innerHTML.replaceAll('id="','data-key="')+
-  [[-19,-7,'西区草原'],[0,-19,'林间小路'],[14,-32,'秦岭四宝'],[-23,5,'雨林'],[21,6,'东区湖湾'],[0,8,'南大门'],[1,-6,'中心园区']].map(([x,z,l],i)=>'<button data-a="pan'+i+'" style="left:'+((x+33)/70*100)+'%;top:'+((z+37)/57*100)+'%">'+l+'</button>').join('')+'</div>'
+  [[-19,-7,'西区草原'],[0,-19,'林间小路'],[14,-32,'秦岭四宝'],[-23,5,'雨林'],[21,6,'东区湖湾'],[0,8,'南大门'],[1,-6,'中心园区'],[4,-36,'瀑布栈道'],[38,4,'珊瑚灯塔']].map(([x,z,l],i)=>'<button data-a="pan'+i+'" style="left:'+((x+44)/92*100)+'%;top:'+((z+43)/70*100)+'%">'+l+'</button>').join('')+'</div>'
  showDialog(chinese()?'游园地图':'Zoo Map · 游园地图','<div class="tabs">'+choice('map','游览图',!tab)+choice('facilities','园内设施',!!tab)+choice('atlas0','动物图鉴')+choice('bus','摆渡车')+'</div>'+plan+'<div class="grid">'+list+'</div>')
 }
 function poi(id){
@@ -533,6 +533,7 @@ function touch(a,i){
   }
   if(a==='species')return visit(i.parent,i)
   if(a==='zone')return visit(i)
+  if(a==='landmark'){speak(i.name);hint((chinese()?i.cn:i.name+' · '+i.cn));ding();return}
   if(a==='gate')return inside?mini():start()
   if(a==='place')return poi(i)
   if(a==='bus')return shuttle()
@@ -564,7 +565,7 @@ function handle(a){
   if(a==='v8'){inside=true;closeDialog()}
   if(journey.handle(a))return
  }
- if(a==='guidePark'){scrollHome=false;view.setWalk(false);home();view.overview();return}
+ if(a==='guidePark'){scrollHome=false;view.setWalk(false);home();return}
  if(a==='town'||a==='riverside'){
   scrollHome=a==='riverside'
   if(!scrollHome){view.setWalk(true);inside=true}
@@ -582,7 +583,7 @@ function handle(a){
   switch(kind){
    case 'v':closeDialog();if(place>=0)home();return visit(i)
    case 'atlas':return atlas(i)
-   case 'pan':closeDialog();journey.switchTo(false);return view.focus(...[[-19,-7],[0,-21],[14,-32],[-23,5],[21,6],[0,8],[1,-6]][i],1.16)
+   case 'pan':closeDialog();journey.switchTo(false);return view.focus(...[[-19,-7],[0,-21],[14,-32],[-23,5],[21,6],[0,8],[1,-6],[4,-36],[38,4]][i],1.05)
    case 'play':return showPick(i)
    case 'poi':return poi(i)
    case 'station':return board(i)
@@ -667,8 +668,10 @@ document.addEventListener('keydown',e=>{
  }
  if(mode==='learn'&&['ArrowRight','ArrowLeft'].includes(e.key))handle(e.key==='ArrowLeft'?'prev':'next')
 })
+document.addEventListener('keyup',e=>{if(view)journey.keyUp(e)})
+window.addEventListener('blur',()=>{if(view)view.clearKeys()})
 addEventListener('resize',()=>{if(place>=0&&place<6&&room)placeModels()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();disconnect()}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();disconnect();if(view)view.clearKeys()}})
 async function init(){
  h('radar',minimap());pins();localizePins()
  await document.fonts.ready
